@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofia Heating Outage Map · Product Brief</title>
+<style>
+  :root{--bg:#f7f6f3;--card:#fff;--ink:#1d2330;--muted:#5d6577;--line:#e3e1dc;--accent:#c2410c;--accent-soft:#fdeee5;--plan:#2563eb;--plan-soft:#e6eefc;--ok:#15803d}
+  @media (prefers-color-scheme:dark){:root{--bg:#14161b;--card:#1c1f26;--ink:#e8e9ec;--muted:#a1a7b4;--line:#2c303a;--accent:#fb8a4c;--accent-soft:#3a2418;--plan:#7aa7ff;--plan-soft:#1b2640;--ok:#4ade80}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+  .eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  h1{font-size:2.1rem;line-height:1.2;margin:0 0 10px}
+  .meta{color:var(--muted);font-size:.9rem;margin-bottom:28px}
+  .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;margin-right:6px}
+  .pill.final{background:#dcfce7;color:#166534}
+  @media (prefers-color-scheme:dark){.pill.final{background:#173a24;color:#86efac}}
+  .lead{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:22px 24px;font-size:1.05rem}
+  .lead p{margin:0 0 12px}.lead p:last-child{margin:0}
+  h2{font-size:1.25rem;margin:40px 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+  ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
+  code{font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.7rem}}
+  .grid h3{margin:0 0 6px;font-size:1rem}
+  .in h3{color:var(--ok)}.out h3{color:var(--muted)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-top:10px}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+  figure{margin:16px 0 0}
+  figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+  svg text{font-family:system-ui,sans-serif}
+  .risk{border-left:3px solid var(--accent);padding-left:12px;margin:10px 0}
+  .timeline{display:flex;gap:0;margin-top:8px;flex-wrap:wrap}
+  .step{flex:1 1 160px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+  .step:first-child{border-radius:12px 0 0 12px;border-left:4px solid var(--accent)}
+  .step:last-child{border-radius:0 12px 12px 0}
+  @media (max-width:640px){.step{flex-basis:100%;border-radius:0!important}.step:first-child{border-radius:12px 12px 0 0!important}.step:last-child{border-radius:0 0 12px 12px!important}}
+  .step b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+  nav div{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;overflow-x:auto;font-size:.88rem;white-space:nowrap}
+  nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<nav><div>
+  <a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#different">Different</a><a href="#who">Who</a><a href="#success">Success</a><a href="#scope">Scope</a><a href="#vision">Vision</a>
+</div></nav>
+<main>
+  <p class="eyebrow">Product Brief</p>
+  <h1>Sofia Heating Outage Map</h1>
+  <div class="meta"><span class="pill final">Final</span>Updated 2026-12-10 · Personal learning project</div>
+
+  <section id="summary" class="lead">
+    <p>A web map of district-heating outages in Sofia. It shows both <strong>unplanned outages</strong> (breakdowns) and <strong>planned outages</strong> (scheduled maintenance) of the kind Toplofikatsia Sofia publishes, as zones on a map. That gives the single at-a-glance view that doesn't exist today. Click any point, or open the app at your saved home location, and it tells you whether that spot has an outage now or one coming up, and what is known about it.</p>
+    <p>It is a personal learning project, built first for friends and possibly opened to the public later. The goal is hands-on experience building a polished map front end. v1 runs on hardcoded outage data in a static <code>outages.json</code> file, so the work focuses on the map and the user experience. A scheduled scraper that fills the same file with live data comes in a later stage.</p>
+    <p>v1 covers heating only, with hardcoded data. Live scraping, water, electricity, alerts and outage history come later.</p>
+  </section>
+
+  <h2 id="problem">Problem</h2>
+  <div class="card">
+    <p style="margin-top:0">There is no single place to see heating outages in Sofia on a map. Toplofikatsia Sofia publishes them as text listings of streets, blocks and neighbourhoods. To find out whether your own building is affected, you have to read through those listings.</p>
+    <p style="margin-bottom:0">The project is also a deliberate learning exercise: building a small product end to end.</p>
+  </div>
+
+  <h2 id="solution">Solution</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Form factor:</strong> a web app for desktop and mobile browsers. The map is the main view.</li>
+      <li><strong>How it works:</strong> heating outages appear as highlighted zones over Sofia. Unplanned and planned outages look visibly different. Clicking a point tells you whether it falls inside a current or upcoming outage and shows the details (type, affected area, reason, start and expected end).</li>
+      <li><strong>Default location:</strong> you save a home location once, and the app opens there showing its status.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 640 220" role="img" aria-label="Data flow: v1 uses a hand-written outages.json; later a scheduled scraper writes the same file; the web map reads only that file." style="width:100%;height:auto">
+        <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <g style="color:var(--muted)">
+          <rect x="10" y="20" width="190" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="105" y="47" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Hand-written data</text>
+          <text x="105" y="67" text-anchor="middle" font-size="12" fill="var(--muted)">v1</text>
+          <rect x="10" y="130" width="190" height="64" rx="10" fill="var(--card)" stroke="var(--line)" stroke-dasharray="5 4"/>
+          <text x="105" y="157" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Scheduled scraper</text>
+          <text x="105" y="177" text-anchor="middle" font-size="12" fill="var(--muted)">later stage</text>
+          <rect x="250" y="75" width="150" height="64" rx="10" fill="var(--card)" stroke="var(--ink)"/>
+          <text x="325" y="112" text-anchor="middle" font-size="14" font-family="ui-monospace,monospace" fill="var(--ink)">outages.json</text>
+          <rect x="450" y="75" width="180" height="64" rx="10" fill="var(--card)" stroke="var(--ink)"/>
+          <text x="540" y="102" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Web map</text>
+          <text x="540" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">reads only this file</text>
+          <line x1="200" y1="52" x2="248" y2="92" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <line x1="200" y1="162" x2="248" y2="122" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+          <line x1="400" y1="107" x2="448" y2="107" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+        </g>
+      </svg>
+      <figcaption>The front end never changes: v1 and the later scraper both produce the same <code>outages.json</code>. No backend in either stage.</figcaption>
+    </figure>
+    <div class="legend"><span><span class="sw" style="background:var(--accent)"></span>Unplanned outage (breakdown)</span><span><span class="sw" style="background:var(--plan)"></span>Planned outage (maintenance)</span><span style="font-style:italic">Colours are illustrative only</span></div>
+  </div>
+
+  <h2 id="different">What makes it different</h2>
+  <div class="card"><p style="margin:0">The alternative is reading Toplofikatsia's text listings. This app turns those listings into something you can see and check at a glance: <em>is my spot affected, and where are the outages?</em> As far as the author knows, no unified map of outages exists today.</p></div>
+
+  <h2 id="who">Who it serves</h2>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Primary</h3>You and your friends in Sofia, who want to see at a glance whether home has heating and where the outages are.</div>
+    <div class="card"><h3 style="margin-top:0">Later, maybe</h3>The general public, if and when you decide to open it up. v1 does not need to scale or be promoted for them.</div>
+  </div>
+
+  <h2 id="success">Success criteria</h2>
+  <div class="card"><ul>
+    <li>The map shows the hardcoded outages as zones in the right places, and planned and unplanned outages are easy to tell apart.</li>
+    <li>Opening the app answers <em>"does my home have heating, and is an outage coming up?"</em> in a few seconds.</li>
+    <li>The <code>outages.json</code> format is simple enough that a scraper can produce it later without front-end changes.</li>
+    <li>You come away comfortable with building a map front end.</li>
+  </ul></div>
+
+  <h2 id="scope">Scope</h2>
+  <div class="grid">
+    <div class="card in"><h3>v1 includes</h3><ul>
+      <li>Sofia only, heating outages only.</li>
+      <li>Hardcoded outage data in a static <code>outages.json</code>; no scraper, no backend.</li>
+      <li>Both unplanned outages (breakdowns) and planned outages (scheduled maintenance), told apart on the map.</li>
+      <li>Map view with outage zones, a click-a-point status check, and a saved default location.</li>
+    </ul></div>
+    <div class="card out"><h3>Outside v1</h3><ul>
+      <li><strong>Next stage:</strong> a scheduled scraper of Toplofikatsia Sofia that writes live data to <code>outages.json</code>.</li>
+      <li>Water (Sofiyska Voda) and electricity (Electrohold) sources.</li>
+      <li>Alerts and notifications, accounts, outage history and statistics, other cities, native mobile apps.</li>
+    </ul></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin:0 0 4px;font-size:1rem">Known risks</h3>
+    <div class="risk"><strong>Data format fit:</strong> the hand-written <code>outages.json</code> may not match what the real source can provide. Base it on real Toplofikatsia listings to avoid a rewrite later.</div>
+    <div class="risk"><strong>Deferred to the scraper stage:</strong> turning free-text Bulgarian addresses into map areas, scraper breakage when the source site changes, and source reliability (assumed fine based on the author's experience; not verified).</div>
+  </div>
+
+  <h2 id="vision">Vision</h2>
+  <div class="timeline">
+    <div class="step"><b>v1</b>Heating map with hardcoded data</div>
+    <div class="step"><b>Next</b>Scheduled scraper replaces the hardcoded file</div>
+    <div class="step"><b>Then</b>Water and electricity: one map for all utility outages in Sofia</div>
+    <div class="step"><b>Beyond</b>Alerts for saved locations, history and stats by neighbourhood, other cities, a real backend</div>
+  </div>
+</main>
+</body>
+</html>
