@@ -1,0 +1,18 @@
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Home marker (created by MapComponent; global because MapLibre owns the element). */
+.home-marker {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: #4338ca; color: #fff; border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: default;
+}
+
+/* Keep the map attribution visible above the mobile bottom sheet (AD-9). */
+@media (max-width: 767.98px) {
+  .maplibregl-ctrl-bottom-left { top: 0; bottom: auto; }
+  .maplibregl-ctrl-top-right { top: 2.75rem; }
+}

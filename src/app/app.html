@@ -1,0 +1,31 @@
+<main class="shell">
+  <app-map
+    class="shell__map"
+    [outages]="visibleOutages()"
+    [home]="home()"
+    [selectedPoint]="isHomeSelected() ? null : selectedPoint()"
+    [initialCenter]="initialCenter"
+    [initialZoom]="initialZoom"
+    (pointClicked)="onPointClicked($event)"
+  />
+
+  <aside class="panel" aria-label="Heating status">
+    <div class="panel__brand">Sofia heating outages</div>
+    @if (loadError(); as error) {
+      <div class="banner" role="alert">{{ error }}</div>
+    }
+    <app-status-panel
+      [loaded]="loaded()"
+      [failed]="!!loadError()"
+      [point]="selectedPoint()"
+      [status]="selection()?.status ?? 'clear'"
+      [outages]="selection()?.outages ?? []"
+      [isHome]="isHomeSelected()"
+      (saveHome)="onSaveHome($event)"
+    />
+    <div class="legend" aria-label="Legend">
+      <span><i class="swatch swatch--unplanned"></i>Unplanned</span>
+      <span><i class="swatch swatch--planned"></i>Planned</span>
+    </div>
+  </aside>
+</main>
