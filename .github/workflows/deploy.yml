@@ -1,0 +1,52 @@
+# Builds the app and publishes it to GitHub Pages (arch spine AD-8).
+# Runs on every push to main, including future scraper commits to public/data/outages.json.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push cancels a queued one but not one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test
+        run: npx ng test --watch=false
+
+      - name: Build
+        # Served at https://<user>.github.io/live-signal/
+        run: npx ng build --base-href /live-signal/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/live-signal/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
